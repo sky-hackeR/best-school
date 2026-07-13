@@ -1368,3 +1368,130 @@
     }
 
 }
+
+/*GEM CTA*/
+
+.gem-join-section{
+    position:relative;
+    padding:90px 0;
+    background:#0B5D50;
+    overflow:hidden;
+}
+
+.gem-join-section::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:url('../img/home-1/category/category-bg.jpg');
+    opacity:.08;
+}
+
+.gem-join-content{
+    position:relative;
+    z-index:2;
+    max-width:900px;
+    margin:auto;
+}
+
+.gem-join-content h6{
+    color:#FFD54A;
+    margin-bottom:15px;
+}
+
+.gem-join-content h2{
+    color:#fff;
+    font-size:60px;
+    margin-bottom:20px;
+}
+
+.gem-join-content p{
+    color:rgba(255,255,255,.85);
+    font-size:18px;
+    line-height:1.8;
+    max-width:700px;
+    margin:auto;
+}
+
+/* CTA BUTTON WRAPPER */
+
+.gem-cta-buttons{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:20px;
+    margin-top:40px;
+    flex-wrap:wrap;
+}
+
+/* SECONDARY BUTTON */
+
+.gem-secondary-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+
+    min-width:220px;
+    height:60px;
+
+    padding:0 32px;
+
+    border-radius:50px;
+
+    border:2px solid rgba(255,255,255,.15);
+
+    background:rgba(255,255,255,.08);
+
+    color:#fff;
+
+    font-size:16px;
+    font-weight:600;
+
+    text-decoration:none;
+
+    transition:.35s ease;
+}
+
+.gem-secondary-btn:hover{
+    background:#fff;
+    color:#123524;
+    transform:translateY(-3px);
+}
+
+.gem-secondary-btn i{
+    font-size:14px;
+}
+
+/* MAKE PRIMARY BUTTON MATCH HEIGHT */
+
+.gem-cta-buttons .theme-btn{
+    min-height:60px;
+}
+
+/* MOBILE */
+
+@media(max-width:767px){
+
+    .gem-cta-buttons{
+        flex-direction:column;
+        width:100%;
+    }
+
+    .gem-cta-buttons .theme-btn,
+    .gem-secondary-btn{
+        width:100%;
+        max-width:320px;
+    }
+
+}
+
+.gem-join-section::after{
+    content:"";
+    position:absolute;
+    width:280px;
+    height:280px;
+    background:rgba(255,255,255,.05);
+    border-radius:50%;
+    top:-100px;
+    right:-100px;
+}

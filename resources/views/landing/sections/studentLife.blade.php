@@ -28,7 +28,7 @@
                 <div class="student-life-card">
                     <div class="student-life-image">
                         <img src="{{ asset($club->image) }}" alt="{{ $club->title }}">
-                        <span class="student-life-badge club">
+                        <span class="student-life-badge skill">
                             Clubs & Activities
                         </span>
                     </div>
@@ -80,7 +80,7 @@
                 <div class="student-life-card">
                     <div class="student-life-image">
                         <img src="{{ asset($boarding->image) }}" alt="{{ $boarding->title }}">
-                        <span class="student-life-badge boarding">
+                        <span class="student-life-badge skill">
                             Boarding Life
                         </span>
                     </div>

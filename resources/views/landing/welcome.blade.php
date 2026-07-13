@@ -12,5 +12,8 @@
 
     @include('landing.sections.management')
 
+    @include('landing.sections.gemCTA')
+
+
 
 @endsection
