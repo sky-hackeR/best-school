@@ -6,7 +6,9 @@
     <div class="container">
         <div class="page-heading">
             <div class="breadcrumb-sub-title">
-                <h1 class="wow fadeInUp" data-wow-delay=".3s">Academic Programmes</h1>
+                <h1 class="wow fadeInUp" data-wow-delay=".3s">
+                    Academic Programmes
+                </h1>
             </div>
 
             <ul class="breadcrumb-items wow fadeInUp" data-wow-delay=".5s">
@@ -52,12 +54,12 @@
 
             <div class="col-lg-4">
 
-                <div class="card border-0 shadow-sm text-center h-100">
+                <div class="card programme-stat-card text-center h-100">
 
                     <div class="card-body p-4">
 
                         <div class="mb-3">
-                            <i class="fa-solid fa-graduation-cap fa-3x text-success"></i>
+                            <i class="fa-solid fa-graduation-cap fa-3x"></i>
                         </div>
 
                         <h2>
@@ -76,16 +78,22 @@
 
             <div class="col-lg-4">
 
-                <div class="card border-0 shadow-sm text-center h-100">
+                <div class="card programme-stat-card text-center h-100">
 
                     <div class="card-body p-4">
 
                         <div class="mb-3">
-                            <i class="fa-solid fa-book-open fa-3x text-success"></i>
+                            <i class="fa-solid fa-book-open fa-3x"></i>
                         </div>
 
                         <h2>
-                            {{ collect($programmes)->sum(function($programme){ return count($programme->subjects ?? []); }) }}
+                            {{ $programmes->sum(function ($programme) {
+                                return count(
+                                    is_array($programme->subjects)
+                                        ? $programme->subjects
+                                        : json_decode($programme->subjects, true) ?? []
+                                );
+                            }) }}
                         </h2>
 
                         <p class="mb-0">
@@ -100,20 +108,20 @@
 
             <div class="col-lg-4">
 
-                <div class="card border-0 shadow-sm text-center h-100">
+                <div class="card programme-stat-card text-center h-100">
 
                     <div class="card-body p-4">
 
                         <div class="mb-3">
-                            <i class="fa-solid fa-lightbulb fa-3x text-success"></i>
+                            <i class="fa-solid fa-award fa-3x"></i>
                         </div>
 
                         <h2>
-                            100%
+                            Excellence
                         </h2>
 
                         <p class="mb-0">
-                            Student Focused Learning
+                            Academic Development
                         </p>
 
                     </div>
@@ -144,7 +152,7 @@
 
         </div>
 
-        <div class="accordion" id="programmeAccordion">
+        <div class="accordion programme-accordion" id="programmeAccordion">
 
             @foreach($programmes as $programme)
 
@@ -156,26 +164,34 @@
                     $subjects = $subjects ?? [];
                 @endphp
 
-                <div class="accordion-item border-0 shadow-sm mb-4 rounded overflow-hidden">
+                <div class="accordion-item mb-4">
 
                     <h2 class="accordion-header">
 
                         <button
-                            class="accordion-button collapsed fw-bold"
+                            class="accordion-button collapsed"
                             type="button"
                             data-bs-toggle="collapse"
                             data-bs-target="#programme{{ $programme->id }}"
                         >
 
-                            <div class="d-flex align-items-center justify-content-between w-100 me-3">
+                            <div class="d-flex justify-content-between align-items-center w-100 me-3">
 
-                                <span>
-                                    {{ $programme->programme_name }}
-                                </span>
+                                <div class="d-flex align-items-center">
 
-                                <span class="badge bg-success">
+                                    <div class="programme-icon-small me-3">
+                                        <i class="fa-solid fa-book-open"></i>
+                                    </div>
+
+                                    <span>
+                                        {{ $programme->programme_name }}
+                                    </span>
+
+                                </div>
+
+                                <div class="programme-subject-count">
                                     {{ count($subjects) }} Subjects
-                                </span>
+                                </div>
 
                             </div>
 
@@ -189,7 +205,7 @@
                         data-bs-parent="#programmeAccordion"
                     >
 
-                        <div class="accordion-body">
+                        <div class="accordion-body p-4">
 
                             <div class="row g-3">
 
@@ -197,17 +213,13 @@
 
                                     <div class="col-lg-3 col-md-4 col-sm-6">
 
-                                        <div class="card border-0 bg-light h-100">
+                                        <div class="subject-card">
 
-                                            <div class="card-body text-center">
+                                            <i class="fa-solid fa-book"></i>
 
-                                                <i class="fa-solid fa-book text-success mb-2"></i>
-
-                                                <div>
-                                                    {{ $subject }}
-                                                </div>
-
-                                            </div>
+                                            <span>
+                                                {{ $subject }}
+                                            </span>
 
                                         </div>
 
@@ -235,7 +247,7 @@
 
     <div class="container">
 
-        <div class="text-center text-white">
+        <div class="programme-cta">
 
             <h2 class="text-white">
                 Ready To Join Our Academic Community?

@@ -102,7 +102,7 @@ CSS Table of Contents Ends Here
   text-transform: capitalize;
   text-align: center;
   border-radius: 30px;
-  background: var(--theme);
+  background: var(--theme) !important;
   font-family: "Poppins", sans-serif;
   color: var(--white);
   font-size: 16px;

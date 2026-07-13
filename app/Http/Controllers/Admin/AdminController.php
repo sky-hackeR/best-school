@@ -24,6 +24,8 @@ use App\Models\SchoolAnthem;
 use App\Models\Gallery;
 use App\Models\Management;
 use App\Models\AcademicProgramme;
+use App\Models\StudentLife;
+
 
 
 
@@ -863,6 +865,188 @@ class AdminController extends Controller
         return redirect()->back();
 
     }
+
+    public function studentLife(){
+        $studentLives = StudentLife::all();
+        return view('admin.studentLife', [
+            'studentLives' => $studentLives,
+        ]);
+    }
+
+    public function newStudentLife(Request $request){
+        $validator = Validator::make($request->all(), [
+            'type' => 'required|in:club,skill,boarding',
+            'title' => 'required|string|max:255',
+            'description' => 'nullable|string',
+            'image' => 'required|image|mimes:jpeg,png,jpg,webp|max:4096',
+        ]);
+
+        if ($validator->fails()) {
+            alert()->error('Validation Error', $validator->messages()->first())->persistent('Close');
+            return redirect()->back()->withInput();
+        }
+
+        $hashedFolder = md5(uniqid() . time());
+
+        $folderPath = public_path("uploads/student-life/{$hashedFolder}");
+
+        if (!file_exists($folderPath)) {
+            mkdir($folderPath, 0777, true);
+        }
+
+        $imagePath = null;
+
+        if ($request->hasFile('image')) {
+
+            $imageName = 'image.' . $request->file('image')->getClientOriginalExtension();
+
+            $request->file('image')->move($folderPath, $imageName);
+
+            $imagePath = "uploads/student-life/{$hashedFolder}/{$imageName}";
+        }
+
+        $studentLife = new StudentLife();
+
+        $studentLife->type = $request->type;
+        $studentLife->title = $request->title;
+        $studentLife->description = $request->description;
+        $studentLife->image = $imagePath;
+        $studentLife->upload_folder = $hashedFolder;
+        $studentLife->status = 'active';
+
+        if ($studentLife->save()) {
+
+            alert()->success('Success', 'Student Life record created successfully');
+
+            return redirect()->back();
+        }
+
+        alert()->error('Oops!', 'Something went wrong')->persistent('Close');
+
+        return redirect()->back();
+    }
+
+    public function updateStudentLife(Request $request){
+        $validator = Validator::make($request->all(), [
+            'student_life_id' => 'required|exists:student_lives,id',
+            'type' => 'required|in:club,skill,boarding',
+            'title' => 'required|string|max:255',
+            'description' => 'nullable|string',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:4096',
+        ]);
+
+        if ($validator->fails()) {
+
+            alert()->error('Validation Error', $validator->messages()->first())->persistent('Close');
+
+            return redirect()->back()->withInput();
+        }
+
+        $studentLife = StudentLife::findOrFail($request->student_life_id);
+
+        if (!$studentLife->upload_folder) {
+
+            $studentLife->upload_folder = md5(uniqid() . time());
+
+            $studentLife->save();
+        }
+
+        $folderPath = public_path("uploads/student-life/{$studentLife->upload_folder}");
+
+        if (!file_exists($folderPath)) {
+            mkdir($folderPath, 0777, true);
+        }
+
+        $imagePath = $studentLife->image;
+
+        if ($request->hasFile('image')) {
+
+            $imageName = 'image.' . $request->file('image')->getClientOriginalExtension();
+
+            $request->file('image')->move($folderPath, $imageName);
+
+            $imagePath = "uploads/student-life/{$studentLife->upload_folder}/{$imageName}";
+        }
+
+        $studentLife->type = $request->type;
+        $studentLife->title = $request->title;
+        $studentLife->description = $request->description;
+        $studentLife->image = $imagePath;
+
+        if ($studentLife->save()) {
+
+            alert()->success('Success', 'Student Life record updated successfully');
+
+            return redirect()->back();
+        }
+
+        alert()->error('Oops!', 'Failed to update record')->persistent('Close');
+
+        return redirect()->back();
+    }
+
+    public function setStudentLifeStatus(Request $request){
+        $validator = Validator::make($request->all(), [
+            'student_life_id' => 'required|exists:student_lives,id',
+            'status' => 'required|in:active,inactive',
+        ]);
+
+        if ($validator->fails()) {
+
+            alert()->error('Error', $validator->messages()->first())->persistent('Close');
+
+            return redirect()->back();
+        }
+
+        $studentLife = StudentLife::findOrFail($request->student_life_id);
+
+        $studentLife->status = $request->status;
+
+        if ($studentLife->save()) {
+
+            alert()->success('Updated', 'Status updated successfully');
+
+            return redirect()->back();
+        }
+
+        alert()->error('Oops!', 'Unable to update status')->persistent('Close');
+
+        return redirect()->back();
+    }
+
+    public function deleteStudentLife(Request $request){
+        $validator = Validator::make($request->all(), [
+            'student_life_id' => 'required|exists:student_lives,id',
+        ]);
+
+        if ($validator->fails()) {
+
+            alert()->error('Error', $validator->messages()->first())->persistent('Close');
+
+            return redirect()->back();
+        }
+
+        $studentLife = StudentLife::find($request->student_life_id);
+
+        if (!$studentLife) {
+
+            alert()->error('Oops!', 'Record not found')->persistent('Close');
+
+            return redirect()->back();
+        }
+
+        if ($studentLife->delete()) {
+
+            alert()->success('Deleted', 'Student Life record deleted successfully');
+
+            return redirect()->back();
+        }
+
+        alert()->error('Oops!', 'Something went wrong')->persistent('Close');
+
+        return redirect()->back();
+    }
+
 
     
 }

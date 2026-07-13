@@ -22,6 +22,9 @@ Route::get('/about', [App\Http\Controllers\PageController::class, 'about'])->nam
 Route::get('/contact', [App\Http\Controllers\PageController::class, 'contact'])->name('contact');
 Route::get('/gallery', [App\Http\Controllers\PageController::class, 'gallery'])->name('gallery');
 Route::get('/academicProgrammes', [App\Http\Controllers\PageController::class, 'academicProgrammes'])->name('academicProgrammes');
+Route::get('/studentLives', [App\Http\Controllers\PageController::class, 'studentLives'])->name('studentLives');
+
+
 
 
 
@@ -82,6 +85,12 @@ Route::group(['prefix' => 'admin'], function () {
   Route::post('/updateProgramme', [App\Http\Controllers\Admin\AdminController::class, 'updateProgramme'])->name('updateProgramme')->middleware(['auth:admin']);
   Route::post('/deleteProgramme', [App\Http\Controllers\Admin\AdminController::class, 'deleteProgramme'])->name('deleteProgramme')->middleware(['auth:admin']);
 
+
+  Route::get('/studentLife', [App\Http\Controllers\Admin\AdminController::class, 'studentLife'])->name('studentLife')->middleware(['auth:admin']);
+  Route::post('/newStudentLife', [App\Http\Controllers\Admin\AdminController::class, 'newStudentLife'])->name('newStudentLife')->middleware(['auth:admin']);
+  Route::post('/setStudentLifeStatus', [App\Http\Controllers\Admin\AdminController::class, 'setStudentLifeStatus'])->name('setStudentLifeStatus')->middleware(['auth:admin']);
+  Route::post('/updateStudentLife', [App\Http\Controllers\Admin\AdminController::class, 'updateStudentLife'])->name('updateStudentLife')->middleware(['auth:admin']);
+  Route::post('/deleteStudentLife', [App\Http\Controllers\Admin\AdminController::class, 'deleteStudentLife'])->name('deleteStudentLife')->middleware(['auth:admin']);
 
 
 

@@ -94,7 +94,7 @@
         $subjects = $subjects ?? [];
     @endphp
 
-    <div class="modal fade" id="programmeModal{{ $programme->id }}" tabindex="-1" aria-hidden="true">
+    <div class="modal fade programme-modal" id="programmeModal{{ $programme->id }}" tabindex="-1" aria-hidden="true">
 
         <div class="modal-dialog modal-lg modal-dialog-centered">
 
@@ -117,63 +117,41 @@
 
                 <div class="modal-body p-4">
 
-                    <div class="row mb-4">
+                    <div class="programme-modal-header">
 
-                        <div class="col-12 text-center">
+                        <div class="programme-icon">
 
-                            <div
-                                style="
-                                    width:90px;
-                                    height:90px;
-                                    margin:auto;
-                                    background:rgba(31,122,77,.08);
-                                    border-radius:50%;
-                                    display:flex;
-                                    align-items:center;
-                                    justify-content:center;
-                                "
-                            >
-                                <i class="fa-solid fa-book-open"
-                                   style="font-size:38px;color:var(--theme);"></i>
-                            </div>
-
-                            <h4 class="mt-3">
-                                {{ $programme->programme_name }}
-                            </h4>
-
-                            <p class="text-muted">
-                                Subjects offered under this programme
-                            </p>
+                            <i class="fa-solid fa-graduation-cap"></i>
 
                         </div>
 
+                        <h3>
+                            {{ $programme->programme_name }}
+                        </h3>
+
+                        <p>
+                            {{ count($subjects) }}
+                            {{ count($subjects) == 1 ? 'Subject' : 'Subjects' }}
+                            Available
+                        </p>
+
                     </div>
 
-                    <div class="row g-3">
+                    <div class="programme-subjects-grid">
 
                         @foreach($subjects as $subject)
 
-                            <div class="col-md-6">
+                            <div class="programme-subject-item">
 
-                                <div
-                                    class="border rounded p-3 h-100"
-                                    style="
-                                        background:#fff;
-                                        transition:.3s;
-                                    "
-                                >
+                                <div class="subject-check">
 
-                                    <div class="d-flex align-items-center">
-
-                                        <i class="fa-solid fa-check-circle text-success me-2"></i>
-
-                                        <span>
-                                            {{ $subject }}
-                                        </span>
-
-                                    </div>
+                                    <i class="fa-solid fa-check"></i>
 
                                 </div>
+
+                                <span>
+                                    {{ $subject }}
+                                </span>
 
                             </div>
 

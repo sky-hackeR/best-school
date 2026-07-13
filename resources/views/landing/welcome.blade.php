@@ -8,7 +8,9 @@
 
     @include('landing.sections.academicProgramme')
 
-    {{-- @include('landing.sections.management') --}}
+    @include('landing.sections.studentLife')
+
+    @include('landing.sections.management')
 
 
 @endsection

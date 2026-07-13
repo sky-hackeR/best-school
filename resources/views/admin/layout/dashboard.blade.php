@@ -198,6 +198,13 @@
                                     <span key="t-settings">Academic Programme</span>
                                 </a>
                             </li>
+
+                            <li>
+                                <a href="{{ url('/admin/studentLife') }}" class="waves-effect">
+                                    <i class="bx bx-images"></i>
+                                    <span key="t-settings">Student Life</span>
+                                </a>
+                            </li>
                             
                             
                             

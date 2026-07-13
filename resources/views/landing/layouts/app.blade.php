@@ -278,16 +278,7 @@
                                             </li>
 
                                             <li class="has-dropdown">
-                                                <a href="#">
-                                                    Academics
-                                                    <i class="fa-solid fa-chevron-down"></i>
-                                                </a>
-                                                <ul class="submenu">
-                                                    <li><a href="#">Junior Secondary</a></li>
-                                                    <li><a href="#">Senior Secondary</a></li>
-                                                    <li><a href="#">Subjects Offered</a></li>
-                                                    <li><a href="#">Facilities</a></li>
-                                                </ul>
+                                                <a href="{{ url('/academicProgrammes') }}"> Academics</a>
                                             </li>
 
                                             <li class="has-dropdown">
@@ -302,16 +293,10 @@
                                                 </ul>
                                             </li>
 
-                                            <li class="has-dropdown">
-                                                <a href="#">
+                                            <li>
+                                                <a href="{{ url('/studentLives') }}">
                                                     Student Life
-                                                    <i class="fa-solid fa-chevron-down"></i>
                                                 </a>
-                                                <ul class="submenu">
-                                                    <li><a href="#">Boarding School</a></li>
-                                                    <li><a href="#">Skill Acquisition</a></li>
-                                                    <li><a href="#">Clubs & Societies</a></li>
-                                                </ul>
                                             </li>
 
                                             <li>

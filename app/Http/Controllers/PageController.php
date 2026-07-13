@@ -23,6 +23,10 @@ use App\Models\SchoolAnthem;
 use App\Models\Gallery;
 use App\Models\Management;
 use App\Models\AcademicProgramme;
+use App\Models\StudentLife;
+
+
+
 
 
 
@@ -37,12 +41,14 @@ class PageController extends Controller
         $visionMission = VisionMission::first();
         $management = Management::where('status', 'active')->get();
         $programmes = AcademicProgramme::all();
+        $studentLives = StudentLife::all();
         return view('landing.welcome', [
             'carousels' => $carousels,
             'history' => $history,
             'visionMission' => $visionMission,
             'management' => $management,
-            'programmes' => $programmes,    
+            'programmes' => $programmes,   
+            'studentLives' => $studentLives,
         ]);
     }
 
@@ -76,6 +82,14 @@ class PageController extends Controller
         ]);
     
     }
+
+    public function studentLives(){
+        $studentLives = StudentLife::all();
+        return view('landing.pages.studentLives', [
+            'studentLives' => $studentLives,
+        ]);
+    }
+
 
 
 }
