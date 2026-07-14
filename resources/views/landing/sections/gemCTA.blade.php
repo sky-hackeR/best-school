@@ -3,11 +3,6 @@
     <div class="container">
 
         <div class="gem-join-content text-center">
-
-            {{-- <h6>
-                Join The GEM Family
-            </h6> --}}
-
             <h2>
                 Ready To Join The GEM?
             </h2>

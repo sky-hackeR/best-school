@@ -32,7 +32,6 @@
     <link href="{{ asset('assets/css/app.min.css') }}" id="app-style" rel="stylesheet" type="text/css" />
 
     <link rel="stylesheet" href="{{ asset('assets/cdn.jsdelivr.net/gh/iconoir-icons/iconoir%40main/css/iconoir.css') }}">
-    
     <!-- Place the first <script> tag in your HTML's <head> -->
     <script src="https://cdn.tiny.cloud/1/ib771jqvt5joab026vosdy4bkhoad3hty1tycnv696zoka2w/tinymce/7/tinymce.min.js" referrerpolicy="origin"></script>
     
@@ -200,6 +199,13 @@
                             </li>
 
                             <li>
+                                <a href="{{ url('/admin/admissionProcess') }}" class="waves-effect">
+                                    <i class="bx bx-images"></i>
+                                    <span key="t-settings">Admission Process</span>
+                                </a>
+                            </li>
+
+                            <li>
                                 <a href="{{ url('/admin/studentLife') }}" class="waves-effect">
                                     <i class="bx bx-images"></i>
                                     <span key="t-settings">Student Life</span>
@@ -288,6 +294,9 @@
 
         <!-- Datatable init js -->
         <script src="{{ asset('assets/js/pages/datatables.init.js') }}"></script>  
+
+         <!-- fontawesome icons init -->
+        <script src="{{ asset('assets/js/pages/fontawesome.init.js') }}"></script>
 
          
         <!-- jquery step -->

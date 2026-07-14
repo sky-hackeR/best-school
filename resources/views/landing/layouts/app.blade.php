@@ -278,23 +278,19 @@
                                             </li>
 
                                             <li class="has-dropdown">
-                                                <a href="{{ url('/academicProgrammes') }}"> Academics</a>
+                                                <a href="{{ url('/programmes') }}"> Academics</a>
                                             </li>
 
                                             <li class="has-dropdown">
-                                                <a href="#">
+                                                <a href="{{ url('/admission') }}">
                                                     Admissions
-                                                    <i class="fa-solid fa-chevron-down"></i>
+                                                    
                                                 </a>
-                                                <ul class="submenu">
-                                                    <li><a href="#">Admission Process</a></li>
-                                                    <li><a href="#">Requirements</a></li>
-                                                    <li><a href="#">Apply Now</a></li>
-                                                </ul>
+                                                
                                             </li>
 
                                             <li>
-                                                <a href="{{ url('/studentLives') }}">
+                                                <a href="{{ url('/lifestyle') }}">
                                                     Student Life
                                                 </a>
                                             </li>

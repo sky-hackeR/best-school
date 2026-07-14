@@ -223,4 +223,6 @@
 
     </section>
 
+    @include('landing.sections.gemCTA')
+
 @endsection

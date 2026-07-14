@@ -25,6 +25,7 @@ use App\Models\Gallery;
 use App\Models\Management;
 use App\Models\AcademicProgramme;
 use App\Models\StudentLife;
+use App\Models\AdmissionProcess;
 
 
 
@@ -1046,6 +1047,17 @@ class AdminController extends Controller
 
         return redirect()->back();
     }
+
+    public function admissionProcess(){
+        $admissionProcess = AdmissionProcess::orderBy('step_order')->get();
+        return view('admin.admissionProcess', [
+            'admissionProcess' => $admissionProcess,
+        ]);
+    }
+
+
+    
+
 
 
     

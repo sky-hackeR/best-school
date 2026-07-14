@@ -24,6 +24,9 @@ use App\Models\Gallery;
 use App\Models\Management;
 use App\Models\AcademicProgramme;
 use App\Models\StudentLife;
+use App\Models\AdmissionProcess;
+
+
 
 
 
@@ -42,6 +45,7 @@ class PageController extends Controller
         $management = Management::where('status', 'active')->get();
         $programmes = AcademicProgramme::all();
         $studentLives = StudentLife::all();
+        $process = AdmissionProcess::all();
         return view('landing.welcome', [
             'carousels' => $carousels,
             'history' => $history,
@@ -49,6 +53,7 @@ class PageController extends Controller
             'management' => $management,
             'programmes' => $programmes,   
             'studentLives' => $studentLives,
+            'process' => $process,
         ]);
     }
 
@@ -75,7 +80,7 @@ class PageController extends Controller
         ]);
     }
 
-    public function academicProgrammes(){
+    public function programmes(){
         $programmes = AcademicProgramme::all();
         return view('landing.pages.academicProgrammes', [
             'programmes' => $programmes,
@@ -83,10 +88,17 @@ class PageController extends Controller
     
     }
 
-    public function studentLives(){
+    public function lifestyle(){
         $studentLives = StudentLife::all();
         return view('landing.pages.studentLives', [
             'studentLives' => $studentLives,
+        ]);
+    }
+
+    public function admission(){
+        $admissionProcess = AdmissionProcess::all();
+        return view('landing.pages.admissionProcess', [
+            'admissionProcess' => $admissionProcess,
         ]);
     }
 
